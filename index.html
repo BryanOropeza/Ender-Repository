@@ -1,385 +1,73 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta
-    content="Contrata un seguro o plan de salud, decide asegurar tu vehículo o proteger a tu familia adquiriendo un seguro de vida y hogar. Asegúrate en Pacífico."
-    lang="es-ES" name="description" />
-  <title>Ender Oropeza - Pacífico Seguros</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="mediaqueries.css" />
-  <link rel="shortcut icon" href="assets/favicon.ico" type="image/x-icon">
-
-  <link rel="stylesheet" type="text/css" href="slick/slick.css" />
-  <link rel="stylesheet" type="text/css" href="slick/slick-theme.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compara planes de salud con Ender Oropeza</title>
+<script>try{var t=localStorage.getItem("tema");if(t&&t!=="system")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/ico.png">
+<link rel="stylesheet" href="css/estilos.css">
 </head>
-
 <body>
-  <nav id="desktop-nav">
-    <div class="logo">Ender Oropeza</div>
-    <div>
-      <ul class="nav-links">
-        <li><a href="#about">Acerca de mi</a></li>
-        <li><a href="#planes">Planes</a></li>
-        <li><a href="#experience">Pacífico</a></li>
-        <li><a href="#projects">Quererte sano</a></li>
-        <li><a href="#contact">Contáctame</a></li>
-      </ul>
-    </div>
-  </nav>
-  <nav id="hamburger-nav">
-    <div class="logo">Ender Oropeza</div>
-    <div class="hamburger-menu">
-      <div class="hamburger-icon" onclick="toggleMenu()">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-      <div class="menu-links">
-        <li><a href="#about" onclick="toggleMenu()">Acerca de mi</a></li>
-        <li><a href="#planes" onclick="toggleMenu()">Planes</a></li>
-        <li><a href="#experience" onclick="toggleMenu()">Pacífico</a></li>
-        <li><a href="#projects" onclick="toggleMenu()">Quererte sano</a></li>
-        <li><a href="#contact" onclick="toggleMenu()">Contáctame</a></li>
-      </div>
-    </div>
-  </nav>
-  <div id="whatsapp-icon">
-    <a href="https://wa.me/51965951888?text=Buen%20día,%20me%20comunico%20para%20obtener%20más%20información%20acerca%20de%20los%20seguros%20de%20salud:"
-      target="_blank">
-      <img src="assets/wsp-verde.png" alt="WhatsApp">
-    </a>
-  </div>
-  <section id="profile">
-    <div class="section__pic-container">
-      <img src="./assets/imagen.png" alt="Ender Oropeza profile picture" />
-    </div>
-    <div class="section__text">
-      <p class="section__text__p1">Hola, Soy</p>
-      <h1 class="title">Ender Oropeza</h1>
-      <p class="section__text__p2">Asesor Comercial</p>
-      <p class="section__text__p3">Pacífico Seguros</p>
-      <div class="btn-container">
-        <button class="btn btn-color-2" onclick="location.href='./#contact'">
-          Información de Contacto
-        </button>
-      </div>
-      <div id="socials-container">
-        <a href="https://www.pacifico.com.pe/" class="icon" target="_blank"><img src="./assets/pacifico.png" alt=""
-            class="icon"></a>
-        <a href="#" id="whatsapp-link" target="_blank"><img src="./assets/wsp.png" alt="WhatsApp" class="icon" /></a>
-      </div>
-    </div>
-  </section>
-  <section id="about" class="about-1">
-    <div class="content-container">
-      <p class="section__text__p1">¡Conozcamos más!</p>
-      <h1 class="title">Acerca de mi</h1>
-      <div class="section-container">
-        <div class="section__pic-container">
-          <img src="./assets/about-pic.png" alt="Profile picture" class="about-pic" />
-        </div>
-        <div class="about-details-container">
-          <div class="about-containers">
-            <div class="details-container">
-              <img src="./assets/experience.png" alt="Experience icon" class="icon" />
-              <h3>Experiencia</h3>
-              <p>4+ años <br />Asesor Comercial</p>
-            </div>
-          </div>
-          <div class="text-container">
-            <p>
-              Soy un asesor comercial especializado en seguros de salud. Mi compromiso es brindarte la mejor protección
-              para ti y tu familia. Con atención personalizada, te guiaré en cada paso para asegurar un futuro saludable
-              y
-              seguro. Estoy aquí para responder a todas tus preguntas y encontrar la mejor opción que se adapte a tus
-              necesidades. ¡Tu bienestar es mi prioridad!
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section id="planes">
-    <p class="planes-p section__text__p1">¡Conoce más sobre nuestros</p>
-    <h1 class="planes-h1 title">Planes!</h1>
-    <div class="card">
-      <div class="content">
-        <p class="heading">Salud Esencial
-        </p>
-        <p class="para">
-          Un plan diseñado para brindarte la cobertura esencial que necesitas para mantener tu bienestar. Accede a
-          servicios médicos fundamentales y asegura tu salud con tranquilidad.
-        </p>
-        <button class="btn"
-          onclick="window.location.href='https://wa.me/51965951888?text=Buen%20día,%20me%20comunico%20para%20obtener%20más%20información%20acerca%20de%20los%20seguros%20de%20salud:'">Saber
-          más</button>
-      </div>
-    </div>
+<div class="w">
+<nav><strong>Ender Oropeza</strong>
+<button id="tema" type="button"></button></nav>
+<header class="app">
+<div class="av"><span>EO</span><img src="/img/profile.jpeg" alt="Ender Oropeza" onerror="this.remove()"><b><img class="logo" src="img/ico.png" alt="Pacífico Seguros" width="40" height="40" onerror="this.remove()"><i>Ender Oropeza<small>Asesor comercial</small></i></b></div>
+<div>
+<h1>Encuentra tu plan de salud en un minuto</h1>
+<p class="yo">Soy Ender, asesor comercial de Pacífico Seguros con más de 4 años de experiencia. Te acompaño antes y después de contratar.</p></div>
+<div class="panel">
+<p><strong>¿Qué necesitas incluir?</strong></p>
+<div class="fila" id="necesito" style="margin:.6rem 0 1rem"><button aria-pressed="false">Maternidad</button><button aria-pressed="false">Odontología</button><button aria-pressed="false">Chequeo preventivo</button><button aria-pressed="false">Cobertura internacional</button></div>
+<label for="tope">Presupuesto: hasta <strong id="valor"></strong> al día</label>
+<input type="range" id="tope" min="0" max="9" value="4">
+<div id="lista" aria-live="polite" tabindex="0"></div>
+</div>
+</header>
 
-    <div class="card">
-      <div class="content">
-        <p class="heading">Salud Esencial Plus
-        </p>
-        <p class="para">
-          Da un paso más allá en tu protección con el plan Salud Esencial Plus. Obtén coberturas adicionales y
-          beneficios ampliados para asegurar que estés completamente respaldado en todas tus necesidades de salud.
-        </p>
-        <button class="btn"
-          onclick="window.location.href='https://wa.me/51965951888?text=Buen%20día,%20me%20comunico%20para%20obtener%20más%20información%20acerca%20de%20los%20seguros%20de%20salud:'">Saber
-          más</button>
-      </div>
-    </div>
+<section class="torito">
+<img src="img/torito2.jpg" alt="Torito de colores sobre una mesa, con una pareja descansando en la sala" loading="lazy">
+<div><h2>Tranquilidad para los que están en casa</h2>
+<p>Cuéntame quiénes son en tu familia y buscamos juntos el plan que les conviene.</p>
+<a href="https://wa.me/51965951888?text=Hola%20Ender%2C%20quiero%20un%20plan%20para%20mi%20familia">Conversar por WhatsApp</a></div>
+</section>
 
-    <div class="card">
-      <div class="content">
-        <p class="heading">Multisalud Base
-        </p>
-        <p class="para">
-          Un enfoque integral para tu salud con el plan Multisalud Base. Con una variedad de servicios médicos, este
-          plan proporciona una base sólida para tu bienestar general y te ofrece opciones flexibles.
-        </p>
-        <button class="btn"
-          onclick="window.location.href='https://wa.me/51965951888?text=Buen%20día,%20me%20comunico%20para%20obtener%20más%20información%20acerca%20de%20los%20seguros%20de%20salud:'">Saber
-          más</button>
-      </div>
-    </div>
+<section id="comparar">
+<h2>Compara planes</h2>
+<p>Elige hasta 3.</p>
+<div class="fila" id="selector" style="margin-top:.8rem"></div>
+<div class="tabla" id="tabla" tabindex="0"></div>
+<p><small>Precios referenciales por día, con IGV. Aplican condiciones y exclusiones de cada póliza.</small></p>
+</section>
+</div>
 
-    <div class="card">
-      <div class="content">
-        <p class="heading">Red Preferente
-        </p>
-        <p class="para">
-          Accede a una red de proveedores de salud preferentes con el plan Red Preferente. Disfruta de servicios médicos
-          de alta calidad con la comodidad de una red cuidadosamente seleccionada para tu tranquilidad.
-        </p>
-        <button class="btn"
-          onclick="window.location.href='https://wa.me/51965951888?text=Buen%20día,%20me%20comunico%20para%20obtener%20más%20información%20acerca%20de%20los%20seguros%20de%20salud:'">Saber
-          más</button>
-      </div>
-    </div>
+<section id="opiniones">
+<div class="w"><h2>Opiniones y reconocimientos</h2></div>
+<div class="cinta"><div class="pista"><div>
+<p>“Me explicó cada cobertura con paciencia.”<small>Ejemplo de testimonio</small></p>
+<p>“Respondió rápido cuando tuvimos una emergencia.”<small>Ejemplo de testimonio</small></p>
+<p>“Encontramos un plan para nuestro presupuesto.”<small>Ejemplo de testimonio</small></p>
+<p>Premio anual a la atención al cliente.<small>Ejemplo de reconocimiento</small></p>
+<p>Asesor destacado del trimestre.<small>Ejemplo de reconocimiento</small></p>
+</div></div></div>
+<div class="w"><button id="pausa">Pausar movimiento</button></div>
+</section>
 
-    <div class="card">
-      <div class="content">
-        <p class="heading">Multisalud
-        </p>
-        <p class="para">
-          Amplía tus opciones de atención médica con el plan Multisalud. Este plan ofrece cobertura integral para una
-          variedad de servicios médicos, permitiéndote personalizar tu protección de acuerdo a tus necesidades
-          específicas.
-        </p>
-        <button class="btn"
-          onclick="window.location.href='https://wa.me/51965951888?text=Buen%20día,%20me%20comunico%20para%20obtener%20más%20información%20acerca%20de%20los%20seguros%20de%20salud:'">Saber
-          más</button>
-      </div>
-    </div>
+<div class="w">
+<section>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cubre enfermedades preexistentes?</summary>Las preexistencias figuran entre las exclusiones. Revisemos tu caso antes de contratar.</details>
+<details><summary>¿Atiendes de forma virtual?</summary>Sí, virtual y presencial en Lima, de 9 a. m. a 5 p. m.</details>
+</section>
+<footer id="contacto">
+<p>965 951 888<br><a href="mailto:enderoropezar@pacifico.com.pe">enderoropezar@pacifico.com.pe</a><br><a href="https://www.instagram.com/ender_oropeza_rios">Instagram</a> y <a href="https://www.reddit.com/user/USUARIO_REDDIT">Reddit</a></p>
+</footer>
+</div>
+<div class="barra"><a href="#comparar">Comparar</a><a href="#opiniones">Opiniones</a><a href="https://wa.me/51965951888"><img src="img/ico.png" alt="" width="26" height="26" onerror="this.remove()">WhatsApp</a></div>
 
-    <div class="card">
-      <div class="content">
-        <p class="heading">Medivida Nacional
-        </p>
-        <p class="para">
-          Un plan de salud diseñado para brindarte cobertura a nivel nacional. Accede a servicios médicos de calidad en
-          todo el país y asegura tu bienestar estés donde estés.
-        </p>
-        <button class="btn"
-          onclick="window.location.href='https://wa.me/51965951888?text=Buen%20día,%20me%20comunico%20para%20obtener%20más%20información%20acerca%20de%20los%20seguros%20de%20salud:'">Saber
-          más</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="content">
-        <p class="heading">Medivida Internacional
-        </p>
-        <p class="para">
-          Piensa más allá de las fronteras con el plan MediVida Internacional. Este plan te proporciona cobertura médica
-          global, asegurando tu salud incluso cuando te encuentras en el extranjero.
-        </p>
-        <button class="btn"
-          onclick="window.location.href='https://wa.me/51965951888?text=Buen%20día,%20me%20comunico%20para%20obtener%20más%20información%20acerca%20de%20los%20seguros%20de%20salud:'">Saber
-          más</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="content">
-        <p class="heading">Planes Sanna
-        </p>
-        <p class="para">
-          Descubre una gama de planes de salud personalizados con la calidad y confianza que ofrece Sanna. Estos planes
-          están diseñados para adaptarse a tus necesidades específicas, brindándote opciones flexibles y atención médica
-          excepcional.
-        </p>
-        <button class="btn"
-          onclick="window.location.href='https://wa.me/51965951888?text=Buen%20día,%20me%20comunico%20para%20obtener%20más%20información%20acerca%20de%20los%20seguros%20de%20salud:'">Saber
-          más</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="content">
-        <p class="heading">Planes Oncológicos
-        </p>
-        <p class="para">
-          Enfrenta el desafío del cáncer con los Planes Oncológicos. Diseñados para proporcionar apoyo integral durante
-          el tratamiento oncológico, estos planes ofrecen cobertura específica para ayudarte a afrontar esta etapa de
-          manera más segura y tranquila.
-        </p>
-        <button class="btn"
-          onclick="window.location.href='https://wa.me/51965951888?text=Buen%20día,%20me%20comunico%20para%20obtener%20más%20información%20acerca%20de%20los%20seguros%20de%20salud:'">Saber
-          más</button>
-      </div>
-    </div>
-    <section id="carrusel">
-      <div class="items">
-        <div> <img src="assets/carrusel-2.png" alt=""></div>
-        <div> <img src="assets/carrusel-1.png" alt=""></div>
-        <div> <img src="assets/carrusel-3.png" alt=""></div>
-        <div> <img src="assets/carrusel-4.png" alt=""></div>
-      </div>
-    </section>
-
-  </section>
-  <section id="experience">
-    <div class="content-container">
-      <p class="section__text__p1">Explora el mundo</p>
-      <h1 class="title">Pacífico Seguros</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container">
-            <h2 class="experience-sub-title">Formamos parte</h2>
-            <div class="article-container">
-              <article>
-                <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
-                <div>
-                  <h3>Credicorp</h3>
-                  <p>holding financiero más grande del Perú</p>
-                </div>
-              </article>
-              <article>
-                <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
-                <div>
-                  <h3>Banmédica</h3>
-                  <p></p>
-                </div>
-              </article>
-              <article>
-                <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
-                <div>
-                  <h3>United Health Group</h3>
-                  <p>Una de las compañías de salud más grandes del mundo</p>
-                </div>
-              </article>
-            </div>
-          </div>
-          <div class="details-container">
-            <h2 class="experience-sub-title">Sobre nosotros</h2>
-            <div class="article-container">
-              <article>
-                <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
-                <div>
-                  <h3>Propósito</h3>
-                  <p>Proteger la felicidad de las personas</p>
-                </div>
-              </article>
-              <article>
-                <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
-                <div>
-                  <h3>Gestión Sostenible</h3>
-                  <p>Basado en la visión sostenible pacífico</p>
-                </div>
-              </article>
-              <article>
-                <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
-                <div>
-                  <h3>Oficinas y Agencias</h3>
-                  <p>Visita nuestra sede central en Av. Juan de Arona 830, San Isidro - Lima 27 </p>
-                </div>
-              </article>
-              <article>
-                <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
-                <div>
-                  <h3>Promociones</h3>
-                  <p><a href="https://www.pacifico.com.pe/promociones" target="_blank" id="promocion">Visita nuestra
-                      página</a></p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section id="projects">
-    <div class="content-container">
-      <p class="section__text__p1">Estamos contigo a través de nuestros 3 pilares</p>
-      <h1 class="title">Quererte sano</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img src="./assets/project-1.png" alt="Project 1" class="project-img" />
-            </div>
-            <h2 class="experience-sub-title project-title">Te queremos Prevenido</h2>
-            <div class="btn-container">
-              <button class="btn btn-color-2 project-btn" onclick="location.href='https://querertesano.pe/'">
-                Más información
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img src="./assets/project-2.png" alt="Project 2" class="project-img" />
-            </div>
-            <h2 class="experience-sub-title project-title">Te queremos protegido</h2>
-            <div class="btn-container">
-              <button class="btn btn-color-2 project-btn" onclick="location.href='https://querertesano.pe/'">
-                Más información
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img src="./assets/project-3.png" alt="Project 3" class="project-img" />
-            </div>
-            <h2 class="experience-sub-title project-title">Te queremos acompañado</h2>
-            <div class="btn-container">
-              <button class="btn btn-color-2 project-btn" onclick="location.href='https://querertesano.pe/'">
-                Más información
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section id="contact">
-    <div class="content-container">
-      <p class="section__text__p1">Para más detalles</p>
-      <h1 class="title">Contáctame</h1>
-      <div class="contact-info-upper-container">
-        <div class="contact-info-container">
-          <img src="./assets/email.png" alt="Email icon" class="icon contact-icon email-icon" />
-          <p><a href="mailto:enderoropezar@pacifico.com.pe">enderoropezar@pacifico.com.pe</a></p>
-        </div>
-        <div class="contact-info-container">
-          <img src="./assets/wsp.png" alt="LinkedIn icon" class="icon contact-icon" />
-          <p><a href="#" id="whatsapp-link2" target="_blank">WhatsApp</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-  <footer>
-    <p>Copyright &#169; 2024 Ender Oropeza. Todos los derechos Reservados.</p>
-  </footer>
-  <script type="text/javascript" src="//code.jquery.com/jquery-1.11.0.min.js"></script>
-  <script type="text/javascript" src="//code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
-  <script type="text/javascript" src="slick/slick.min.js"></script>
-  <script src="script.js"></script>
+<script src="js/planes.js"></script>
+<script src="js/app.js"></script>
 </body>
-
 </html>
