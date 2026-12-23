@@ -12,13 +12,63 @@ $("lista").innerHTML=r.length?r.map(p=>`<div class="res"><span><strong>${p[0]}</
 $("necesito").onclick=e=>{const b=e.target.closest("button");if(b){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");buscar()}};
 $("tope").oninput=buscar;
 let sel=[1,4];
+
 function comparar(){
-[...$("selector").children].forEach((b,i)=>b.setAttribute("aria-pressed",sel.includes(i)));
-const s=sel.map(i=>P[i]),fila=(t,f)=>`<tr><th>${t}</th>${s.map(p=>`<td>${f(p)}</td>`).join("")}</tr>`;
-// Si un plan aún no tiene el dato, se usa lo que se sabe o se invita a consultar
-const dato=(c,k)=>p=>DETALLE[p[0]]?DETALLE[p[0]][k]:(c==="Chequeo preventivo anual"&&p[2].includes(C))||(c==="Programa de maternidad"&&p[2].includes(M))?"Incluido":"Consultar";
-$("tabla").innerHTML=s.length?`<table>${fila("Plan",p=>`<strong>${p[0]}</strong><span class="precio">${precio(p)}</span>al día`)}${fila("Cobertura máxima anual",p=>p[3])}${fila("Red de clínicas",p=>p[4])}${CAMPOS.map((c,k)=>fila(c,dato(c,k))).join("")}${fila("Odontología",p=>p[2].includes(O)?"Incluido":"No figura")}${fila("Información importante",p=>`<a href="pdf/${p[5]}.pdf" target="_blank" rel="noopener">Ver detalles</a>`)}${fila("",p=>`<a href="${wsp(p[0])}">Cotizar</a>`)}</table>`:"";
+  [...$("selector").children].forEach((b,i)=>b.setAttribute("aria-pressed",sel.includes(i)));
+
+  const s=sel.map(i=>P[i]);
+
+  const fila=(t,f)=>`<tr><th>${t}</th>${s.map(p=>`<td>${f(p)}</td>`).join("")}</tr>`;
+
+  const esOncologico=p=>p[0].startsWith("Oncológico");
+
+  const dato=(c,k)=>p=>
+    DETALLE[p[0]]
+      ? DETALLE[p[0]][k]
+      : (c==="Chequeo preventivo anual"&&p[2].includes(C))||
+        (c==="Programa de maternidad"&&p[2].includes(M))
+          ? "Incluido"
+          : "Consultar";
+
+  const tablaOncologica=()=>{
+    const campos=[
+      ["Cobertura máxima anual",p=>p[3]],
+      ["Deducible anual",p=>"No aplica"],
+      ["Atención ambulatoria",p=>DETALLE[p[0]][0]],
+      ["Atención hospitalaria",p=>DETALLE[p[0]][1]],
+      ["Tratamientos cubiertos",p=>DETALLE[p[0]][8].replaceAll("<br>","<br>")],
+      ["Información importante",p=>`<a href="/pdf/${p[5]}.pdf" target="_blank" rel="noopener">Ver detalles</a>`]
+    ];
+
+    return campos.map(([t,f])=>fila(t,f)).join("");
+  };
+
+  const tablaGeneral=()=>{
+    return `
+      ${fila("Cobertura máxima anual",p=>p[3])}
+      ${fila("Red de clínicas",p=>p[4])}
+      ${CAMPOS.map((c,k)=>fila(c,dato(c,k))).join("")}
+      ${fila("Odontología",p=>p[2].includes(O)?"Incluido":"No figura")}
+      ${fila("Información importante",p=>
+        `<a href="${p[5]}.pdf" target="_blank" rel="noopener">Ver detalles</a>`
+      )}
+    `;
+  };
+
+  const todosOncologicos=s.length>0&&s.every(esOncologico);
+
+  $("tabla").innerHTML=s.length?`
+    <table>
+      ${fila("Plan",p=>`<strong>${p[0]}</strong><span class="precio">${precio(p)}</span>al día`)}
+      ${todosOncologicos
+        ? tablaOncologica()
+        : tablaGeneral()
+      }
+      ${fila("",p=>`<a href="${wsp(p[0])}">Cotizar</a>`)}
+    </table>
+  `:"";
 }
+
 P.forEach((p,i)=>{const b=document.createElement("button");b.textContent=p[0];b.onclick=()=>{sel=sel.includes(i)?sel.filter(x=>x!==i):[...sel,i].slice(-3);comparar()};$("selector").append(b)});
 const pista=document.querySelector(".pista"),copia=pista.firstElementChild.cloneNode(true);copia.setAttribute("aria-hidden","true");pista.append(copia);
 const cinta=pista.parentElement;
