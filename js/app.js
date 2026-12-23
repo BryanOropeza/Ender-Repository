@@ -14,12 +14,18 @@ $("tope").oninput=buscar;
 let sel=[1,4];
 function comparar(){
 [...$("selector").children].forEach((b,i)=>b.setAttribute("aria-pressed",sel.includes(i)));
-const s=sel.map(i=>P[i]),fila=(t,f)=>`<tr><th>${t}</th>${s.map(p=>`<td>${f(p)}</td>`).join("")}</tr>`,si=x=>p=>p[2].includes(x)?"✓ Incluido":"No figura";
-$("tabla").innerHTML=s.length?`<table>${fila("Plan",p=>`<strong>${p[0]}</strong><span class="precio">${precio(p)}</span>al día`)}${fila("Tipo",p=>p[2].includes(ONCO)?"Oncológico":"Salud")}${fila(I,si(I))}${fila("Cobertura máxima",p=>p[3])}${fila("Clínicas",p=>p[4])}${fila(M,si(M))}${fila(O,si(O))}${fila(C,si(C))}${fila("Condiciones",p=>`<a href="https://www.pacifico.com.pe/seguros/salud/${p[5]}">Ver exclusiones</a>`)}${fila("",p=>`<a href="${wsp(p[0])}">Cotizar</a>`)}</table>`:"";
+const s=sel.map(i=>P[i]),fila=(t,f)=>`<tr><th>${t}</th>${s.map(p=>`<td>${f(p)}</td>`).join("")}</tr>`;
+// Si un plan aún no tiene el dato, se usa lo que se sabe o se invita a consultar
+const dato=(c,k)=>p=>DETALLE[p[0]]?DETALLE[p[0]][k]:(c==="Chequeo preventivo anual"&&p[2].includes(C))||(c==="Programa de maternidad"&&p[2].includes(M))?"Incluido":"Consultar";
+$("tabla").innerHTML=s.length?`<table>${fila("Plan",p=>`<strong>${p[0]}</strong><span class="precio">${precio(p)}</span>al día`)}${fila("Cobertura máxima anual",p=>p[3])}${fila("Red de clínicas",p=>p[4])}${CAMPOS.map((c,k)=>fila(c,dato(c,k))).join("")}${fila("Odontología",p=>p[2].includes(O)?"Incluido":"No figura")}${fila("Información importante",p=>`<a href="pdf/${p[5]}.pdf" target="_blank" rel="noopener">Ver detalles</a>`)}${fila("",p=>`<a href="${wsp(p[0])}">Cotizar</a>`)}</table>`:"";
 }
 P.forEach((p,i)=>{const b=document.createElement("button");b.textContent=p[0];b.onclick=()=>{sel=sel.includes(i)?sel.filter(x=>x!==i):[...sel,i].slice(-3);comparar()};$("selector").append(b)});
 const pista=document.querySelector(".pista"),copia=pista.firstElementChild.cloneNode(true);copia.setAttribute("aria-hidden","true");pista.append(copia);
-$("pausa").onclick=e=>{e.target.textContent=pista.parentElement.classList.toggle("pausa")?"Reanudar movimiento":"Pausar movimiento"};
+const cinta=pista.parentElement;
+let quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function mover(){cinta.classList.toggle("pausa",quieto);cinta.classList.toggle("activa",!quieto);$("pausa").textContent=quieto?"Reanudar movimiento":"Pausar movimiento"}
+$("pausa").onclick=()=>{quieto=!quieto;mover()};
+mover();
 const svg=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${d}</svg>`;
 const temas={
 light:["claro",svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>')],
@@ -37,4 +43,3 @@ try{localStorage.setItem("tema",t)}catch(e){}
 }
 $("tema").onclick=()=>{const k=Object.keys(temas);tema(k[(k.indexOf(actual)+1)%k.length])};
 tema(actual);buscar();comparar();
-

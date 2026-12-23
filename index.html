@@ -39,35 +39,53 @@
 <p>Elige hasta 3.</p>
 <div class="fila" id="selector" style="margin-top:.8rem"></div>
 <div class="tabla" id="tabla" tabindex="0"></div>
-<p><small>Precios referenciales por día, con IGV. Aplican condiciones y exclusiones de cada póliza.</small></p>
+<p><small>Precios referenciales por día, con IGV. Aplican las condiciones de cada póliza.</small></p>
 </section>
 </div>
 
+<section id="galeria" class="w">
+<h2>Momentos de la familia Pacífico</h2>
+<div id="mosaico"></div>
+<dialog id="visor" aria-label="Foto ampliada">
+<img alt="">
+<div><button type="button" class="ant" aria-label="Foto anterior">‹</button><button type="button" class="cerrar">Cerrar</button><button type="button" class="sig" aria-label="Foto siguiente">›</button></div>
+</dialog>
+</section>
+
 <section id="opiniones">
-<div class="w"><h2>Opiniones y reconocimientos</h2></div>
+<div class="w cab"><h2>Opiniones y reconocimientos</h2><button id="pausa">Pausar movimiento</button></div>
 <div class="cinta"><div class="pista"><div>
-<p>“Me explicó cada cobertura con paciencia.”<small>Ejemplo de testimonio</small></p>
-<p>“Respondió rápido cuando tuvimos una emergencia.”<small>Ejemplo de testimonio</small></p>
-<p>“Encontramos un plan para nuestro presupuesto.”<small>Ejemplo de testimonio</small></p>
-<p>Premio anual a la atención al cliente.<small>Ejemplo de reconocimiento</small></p>
-<p>Asesor destacado del trimestre.<small>Ejemplo de reconocimiento</small></p>
+<p class="op">Me explicó cada cobertura con paciencia.<small>Ejemplo de testimonio</small></p>
+<p class="premio">Premio anual a la atención al cliente.<small>Ejemplo de reconocimiento</small></p>
+<p class="op">Respondió rápido cuando tuvimos una emergencia.<small>Ejemplo de testimonio</small></p>
+<p class="premio">Asesor destacado del trimestre.<small>Ejemplo de reconocimiento</small></p>
+<p class="op">Encontramos un plan para nuestro presupuesto.<small>Ejemplo de testimonio</small></p>
 </div></div></div>
-<div class="w"><button id="pausa">Pausar movimiento</button></div>
 </section>
 
 <div class="w">
-<section>
-<h2>Preguntas frecuentes</h2>
-<details><summary>¿Cubre enfermedades preexistentes?</summary>Las preexistencias figuran entre las exclusiones. Revisemos tu caso antes de contratar.</details>
-<details><summary>¿Atiendes de forma virtual?</summary>Sí, virtual y presencial en Lima, de 9 a. m. a 5 p. m.</details>
+<section class="faq">
+<div><h2>Preguntas frecuentes</h2><p>¿Te queda alguna duda? Escríbeme y la vemos juntos.</p></div>
+<div>
+<details name="faq"><summary>¿Cubre enfermedades preexistentes?</summary><p>Las preexistencias figuran entre las exclusiones. Revisemos tu caso antes de contratar.</p></details>
+<details name="faq"><summary>¿Atiendes de forma virtual?</summary><p>Sí, virtual y presencial en Lima, de 9 a. m. a 5 p. m.</p></details>
+<details name="faq"><summary>¿Dónde veo el detalle de cada plan?</summary><p>En el comparador, con el enlace “Ver detalles” de cada plan.</p></details>
+</div>
 </section>
 <footer id="contacto">
-<p>965 951 888<br><a href="mailto:enderoropezar@pacifico.com.pe">enderoropezar@pacifico.com.pe</a><br><a href="https://www.instagram.com/ender_oropeza_rios">Instagram</a> y <a href="https://www.reddit.com/user/USUARIO_REDDIT">Reddit</a></p>
+<div><h2>Conversemos sobre tu salud</h2><p>Lima, Perú. Atención de 9 a. m. a 5 p. m.</p></div>
+<div class="vias">
+<a href="https://wa.me/51965951888"><small>WhatsApp</small>965 951 888</a>
+<a href="mailto:enderoropezar@pacifico.com.pe"><small>Correo</small>enderoropezar@pacifico.com.pe</a>
+<a href="https://www.instagram.com/ender_oropeza_rios"><small>Instagram</small>@ender_oropeza_rios</a>
+<a href="https://www.reddit.com/user/USUARIO_REDDIT"><small>Reddit</small>Conversemos de salud</a>
+</div>
 </footer>
 </div>
-<div class="barra"><a href="#comparar">Comparar</a><a href="#opiniones">Opiniones</a><a href="https://wa.me/51965951888"><img src="img/ico.png" alt="" width="26" height="26" onerror="this.remove()">WhatsApp</a></div>
+<div class="barra"><a href="#comparar">Comparar</a><a href="#galeria">Galería</a><a href="#opiniones">Opiniones</a><a href="https://wa.me/51965951888"><img src="img/ico.png" alt="" width="26" height="26" onerror="this.remove()">WhatsApp</a></div>
 
 <script src="js/planes.js"></script>
 <script src="js/app.js"></script>
+<script src="js/galeria.js"></script>
 </body>
 </html>
