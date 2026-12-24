@@ -50,8 +50,8 @@ function comparar(){
       ${CAMPOS.map((c,k)=>fila(c,dato(c,k))).join("")}
       ${fila("Odontología",p=>p[2].includes(O)?"Incluido":"No figura")}
       ${fila("Información importante",p=>
-        `<a href="${p[5]}.pdf" target="_blank" rel="noopener">Ver detalles</a>`
-      )}
+  `<a href="${p[5].startsWith("/")?p[5]:"pdf/"+p[5]}.pdf" target="_blank" rel="noopener">Ver detalles</a>`
+)}
     `;
   };
 
